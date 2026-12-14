@@ -14,8 +14,16 @@ HTML5, CSS Grid, CSS variables
 ## Screenshot
 ![TaskFlow board](Capture12.PNG)
 
-## Coming next
-JavaScript: adding tasks, moving cards between columns and updating counts.
+## Features
+- Add tasks with a title and priority (empty titles are rejected)
+- Move tasks between To Do, In Progress and Done in both directions
+- Delete tasks with a confirmation prompt
+- Column counts update automatically
+- Double-click a task title to edit it
+- Responsive layout: columns stack under 700px
 
-## Run it locally
-Clone the repo and open `index.html` in your browser.
+## How it works
+Tasks live in a single `tasks` array in `script.js`. Every action changes the array, then `render()` redraws the board from it. One click listener on the board handles all the buttons (event delegation).
+
+## Note
+Tasks reset when the page is refreshed, because they aren't saved yet.
