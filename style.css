@@ -127,6 +127,7 @@ body {
   font-size: 1rem;
   font-weight: 600;
   margin-bottom: 0.6rem;
+  cursor: text; /* double-click to edit */
 }
 
 .task-meta {
@@ -152,6 +153,38 @@ body {
 .priority-high   { background: var(--priority-high); }
 .priority-medium { background: var(--priority-medium); }
 .priority-low    { background: var(--priority-low); }
+
+/* ---------- Card actions (Week 2) ---------- */
+.task-actions {
+  display: flex;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+}
+
+.task-actions button {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid #c1c7d0;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--text);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.task-actions button:hover:not(:disabled) {
+  background: var(--column-bg);
+}
+
+.task-actions button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.task-actions .btn-delete {
+  margin-left: auto;
+  color: var(--priority-high);
+  border-color: var(--priority-high);
+}
 
 /* ---------- Stretch goal: stack on small screens ---------- */
 @media (max-width: 700px) {
