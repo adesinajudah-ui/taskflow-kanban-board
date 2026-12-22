@@ -6,6 +6,7 @@
   --text-muted: #6b778c;
   --primary: #0052cc;
   --primary-dark: #0747a6;
+  --success: #006644;
 
   --priority-high: #de350b;
   --priority-medium: #ff991f;
@@ -73,12 +74,77 @@ body {
   background: #deebff;
 }
 
+/* ---------- Toolbar (Week 3) ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 1200px;
+  margin: 1.5rem auto 0;
+  padding: 0 2rem;
+}
+
+.search-input,
+.filter-priority {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #c1c7d0;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.search-input {
+  min-width: 220px;
+}
+
+.btn-tool {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--primary);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-tool:hover:not(:disabled) {
+  background: #deebff;
+}
+
+.btn-tool:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.btn-danger {
+  margin-left: auto;
+  border-color: var(--priority-high);
+  color: var(--priority-high);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #ffebe6;
+}
+
+.status-message {
+  flex-basis: 100%;
+  min-height: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.status-message.error   { color: var(--priority-high); }
+.status-message.success { color: var(--success); }
+
 /* ---------- Board ---------- */
 .board {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
-  padding: 2rem;
+  padding: 1rem 2rem 2rem;
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -109,6 +175,15 @@ body {
   min-height: 100px;
 }
 
+.empty-message {
+  padding: 1rem 0.5rem;
+  border: 1px dashed #c1c7d0;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
 /* ---------- Task card ---------- */
 .task-card {
   background: var(--card-bg);
@@ -128,6 +203,7 @@ body {
   font-weight: 600;
   margin-bottom: 0.6rem;
   cursor: text; /* double-click to edit */
+  overflow-wrap: anywhere;
 }
 
 .task-meta {
@@ -154,7 +230,7 @@ body {
 .priority-medium { background: var(--priority-medium); }
 .priority-low    { background: var(--priority-low); }
 
-/* ---------- Card actions (Week 2) ---------- */
+/* ---------- Card actions ---------- */
 .task-actions {
   display: flex;
   gap: 0.35rem;
@@ -186,7 +262,7 @@ body {
   border-color: var(--priority-high);
 }
 
-/* ---------- Stretch goal: stack on small screens ---------- */
+/* ---------- Stack on small screens ---------- */
 @media (max-width: 700px) {
   .board {
     grid-template-columns: 1fr;
@@ -204,5 +280,18 @@ body {
   .task-input {
     min-width: 0;
     flex: 1;
+  }
+
+  .toolbar {
+    padding: 0 1rem;
+  }
+
+  .search-input {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .btn-danger {
+    margin-left: 0;
   }
 }

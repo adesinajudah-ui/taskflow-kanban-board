@@ -27,3 +27,7 @@ Tasks live in a single `tasks` array in `script.js`. Every action changes the ar
 
 ## Note
 Tasks reset when the page is refreshed, because they aren't saved yet.
+- Tasks are saved in the browser with localStorage, so they survive a refresh
+- "Import sample tasks" fetches 5 todos from the JSONPlaceholder API (with loading and error messages)
+- Live search by title, plus a priority filter
+- "Clear board" button with confirmation

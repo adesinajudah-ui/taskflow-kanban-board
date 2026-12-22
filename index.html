@@ -28,6 +28,25 @@
     </form>
   </header>
 
+  <section class="toolbar" aria-label="Board tools">
+    <input
+      type="search"
+      id="search-input"
+      class="search-input"
+      placeholder="Search tasks..."
+      aria-label="Search tasks"
+    >
+    <select id="filter-priority" class="filter-priority" aria-label="Filter by priority">
+      <option value="all">All priorities</option>
+      <option value="high">High</option>
+      <option value="medium">Medium</option>
+      <option value="low">Low</option>
+    </select>
+    <button type="button" id="import-btn" class="btn-tool">Import sample tasks</button>
+    <button type="button" id="clear-btn" class="btn-tool btn-danger">Clear board</button>
+    <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+  </section>
+
   <main class="board">
 
     <section class="column" id="todo">
