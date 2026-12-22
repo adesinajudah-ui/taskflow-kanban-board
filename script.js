@@ -270,7 +270,6 @@ async function importTasks() {
 
 importBtn.addEventListener('click', importTasks);
 
-// ---------- Clear the board ----------
 clearBtn.addEventListener('click', function () {
   if (tasks.length === 0) {
     showMessage('The board is already empty.', 'info', true);
